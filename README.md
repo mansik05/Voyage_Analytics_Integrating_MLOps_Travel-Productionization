@@ -184,35 +184,228 @@ This section will be updated with:
 
 ### Overview
 
-[Team member to complete: Briefly describe the objective and purpose of the Hotel Recommendation System.]
+The Hotel Recommendation System is one of the major modules of the Voyage AI project. The objective of this module is to help users identify suitable hotels based on their travel destination, duration of stay, and budget.
+
+The system uses a hybrid recommendation approach that combines rule-based filtering and content-based similarity techniques. Users can select their preferred destination, number of days, maximum budget, and a reference hotel. Based on these inputs, the system filters the available hotel records and recommends similar hotels that match the user's requirements.
+
+The main purpose is to simplify hotel selection by providing relevant recommendations through an interactive application rather than requiring users to manually compare multiple hotel options.
 
 ### Technologies Used
 
-[Team member to complete.]
+The following technologies and libraries were used for developing the Hotel Recommendation System:
+
+Python: Used as the primary programming language for data preprocessing, feature engineering, and recommendation logic.
+
+Pandas: Used for loading, cleaning, manipulating, and analysing the hotel dataset.
+
+NumPy: Used for numerical operations and handling feature arrays and similarity matrices.
+
+Scikit-learn: Used for TF-IDF vectorization, StandardScaler, and cosine similarity calculations.
+
+Joblib: Used to save and load the fitted preprocessing objects and model-related assets.
+
+Streamlit: Used to develop the interactive web application and display hotel recommendations.
+
+VS Code: Used as the development environment for implementing and testing the application.
 
 ### Dataset
 
-[Team member to complete.]
+he Hotel Recommendation System uses a structured hotel dataset containing 36 records and 7 columns.
+
+The dataset includes information about hotel names, destinations, duration, and pricing details. The important attributes used in the recommendation process are:
+
+Attribute
+
+Description
+
+name
+
+Name of the hotel
+
+place
+
+Destination or location of the hotel
+
+days
+
+Duration of the hotel package or stay
+
+price
+
+Hotel price
+
+total
+
+Total package cost
+
+The dataset provides the information required to filter hotels according to user preferences and calculate similarity between hotel records.
 
 ### Data Preprocessing
 
-[Team member to complete.]
+Data preprocessing was performed to make the dataset suitable for feature transformation and similarity-based recommendations.
+
+The following preprocessing steps were carried out:
+
+Data Loading: The hotel dataset was loaded using Pandas.
+
+Data Cleaning: Text fields such as hotel names and destinations were cleaned by removing unnecessary spaces.
+
+Data Type Conversion: Numerical columns such as days, price, and total cost were converted into appropriate numeric formats.
+
+Index Resetting: The dataset index was reset to maintain consistent row positions and alignment with the similarity matrix.
+
+Categorical Feature Transformation: TF-IDF (Term Frequency–Inverse Document Frequency) was applied to selected text attributes, including hotel names and destinations, to convert textual information into numerical representations.
+
+Numerical Feature Scaling: StandardScaler was used to standardize numerical features so that attributes with different value ranges could be processed on a comparable scale.
+
+Feature Combination: The transformed categorical and numerical features were combined into a single feature representation.
+
+After preprocessing and feature transformation, the combined feature matrix contained 32 features.
 
 ### Recommendation Approach / Algorithms
 
-[Team member to complete.]
+A hybrid recommendation approach was implemented by combining rule-based filtering and content-based similarity.
+
+The recommendation process consists of the following steps:
+
+1. Rule-Based Filtering
+
+Initially, hotels are filtered based on the user's selected destination, duration of stay, and maximum budget. This ensures that only relevant hotel records are considered for recommendations.
+
+2. Reference Hotel Selection
+
+After filtering, the user selects a reference hotel. This hotel is used as the basis for finding other similar hotel options.
+
+3. Cosine Similarity
+
+Cosine similarity is used to measure the similarity between the selected reference hotel and other hotel records using their combined feature representations.
+
+The formula is:
+
+Cosine Similarity = (A · B) / (||A|| × ||B||)
+
+Where A and B represent the feature vectors of two hotel records.
+
+A similarity matrix of dimensions 36 × 36 was generated to store the similarity scores between all hotel records.
 
 ### Model Development and Evaluation
 
-[Team member to complete.]
+The eligible hotel candidates are ranked using two criteria:
+
+The difference between the recommended hotel's duration and the user's selected duration.
+
+The cosine similarity score, used as a secondary ranking criterion.
+
+Hotels with a duration closer to the user's requirement receive priority. Cosine similarity is then used to rank candidates with comparable duration differences.
+
+The system displays up to five hotel recommendations, excluding the selected reference hotel.
+Model Development and Evaluation
+
+The recommendation system was developed using content-based feature representation and a hybrid filtering approach.
+
+The development process involved:
+
+Loading and preprocessing the hotel dataset.
+
+Applying TF-IDF vectorization to categorical text features.
+
+Applying StandardScaler to numerical features.
+
+Combining the transformed features into a unified feature matrix.
+
+Calculating cosine similarity between hotel records.
+
+Generating and saving the similarity matrix.
+
+Saving the processed dataset and preprocessing assets for reuse in the Streamlit application.
+
+Implementing filtering and ranking logic to generate recommendations based on user inputs.
+
+The following model-related assets were saved:
+
+hotel_data.pkl – Processed hotel dataset.
+
+tfidf_vectorizer.pkl – Fitted TF-IDF vectorizer.
+
+scaler.pkl – Fitted StandardScaler.
+
+combined_features.pkl – Combined feature representations.
+
+feature_metadata.pkl – Feature-related metadata.
+
+similarity_matrix.npy – Precomputed cosine similarity matrix.
+
+Evaluation:
+
+The system was evaluated functionally by checking whether the recommendations matched the selected destination, duration, and budget.
+
+Different search inputs were tested to verify filtering, reference hotel selection, similarity-based ranking, and recommendation display. Additional checks were performed to ensure that the dataset records remained aligned with the similarity matrix.
+
+Since this is a small content-based recommendation dataset, conventional classification metrics such as accuracy, precision, recall, and F1-score are not applicable to the current implementation. A user-preference-based evaluation dataset would be required for a more formal recommendation-quality evaluation.
 
 ### Results
 
-[Team member to complete.]
+The Hotel Recommendation System successfully processes the available hotel dataset and generates recommendations based on user-selected travel preferences.
+
+The implementation produced the following results:
+
+Processed hotel dataset containing 36 records.
+
+Combined feature matrix containing 32 features.
+
+Generated cosine similarity matrix with dimensions 36 × 36.
+
+Successfully filtered hotel records based on destination, duration, and budget.
+
+Generated up to five ranked hotel recommendations.
+
+Displayed hotel details, including name, destination, duration, hotel price, total package cost, and cosine similarity score.
+
+The results demonstrate that the hybrid recommendation approach can narrow down hotel choices and provide relevant alternatives based on the available dataset.
 
 ### Application / User Interface
 
-[Team member to complete.]
+The Hotel Recommendation System was implemented as an interactive web application using Streamlit and developed in Visual Studio Code.
+
+The application provides a simple interface through which users can explore hotel information and receive recommendations.
+
+The main application components include:
+
+1. Welcome Section
+
+Displays the Voyage AI application title, introduction, and purpose of the platform.
+
+2. Dashboard Overview
+
+Displays summary information such as the total number of hotel records, number of destinations, and average package cost.
+
+3. Dataset Preview
+
+Provides an expandable section to view the available hotel dataset and destination-wise information.
+
+4. Hotel Search Section
+
+Allows users to enter their preferred destination, duration of stay, and maximum budget.
+
+5. Reference Hotel Selection
+
+Displays eligible hotels from which users can select a reference hotel for generating recommendations.
+
+6. Recommendation Results
+
+Displays the recommended hotels in individual cards containing:
+
+Hotel name and destination.
+
+Duration of stay.
+
+Hotel price and total package cost.
+
+Cosine similarity score.
+
+Difference in duration compared with the selected requirement.
+
+The application also provides appropriate warning messages when no suitable hotel recommendations are available.
 
 ### Deployment
 
