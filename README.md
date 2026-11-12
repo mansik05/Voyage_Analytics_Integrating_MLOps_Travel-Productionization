@@ -1,19 +1,3 @@
-# Voyage Analytics: Integrating MLOps Travel Productionization
-
-## Project Overview
-
-Voyage Analytics is a collaborative machine learning project focused on developing travel-related analytical solutions while integrating MLOps practices.
-
-The project consists of three independent modules:
-
-1. **Flight Price Prediction** – Predicting flight ticket prices using machine learning and deploying the model through a REST API.
-2. **Gender Classification** – Predicting user gender from travel and demographic attributes using machine learning and deploying the model through a REST API.
-3. **Hotel Recommendation System** – [To be completed by the Hotel Recommendation team member.]
-
-The project also focuses on model tracking, versioning, application deployment, containerization and scalability.
-
----
-
 # Project Modules
 
 ## 1. Flight Price Prediction
@@ -147,7 +131,7 @@ This section will be updated with:
 ## 2. Gender Classification
 
 ### Overview
-The Gender Classification module uses classification algorithms to predict user gender based on attributes such as company, age, and travel-related features, serving predictions through a containerized REST API.
+The Gender Classification module uses classification algorithms to predict user gender based on attributes such as company, age, and travel-related features, serving predictions through a containerized REST API. main
 
 ### Technologies Used
 - Python
@@ -155,6 +139,32 @@ The Gender Classification module uses classification algorithms to predict user 
 - NumPy
 - Scikit-learn
 - Joblib
+Gender_Classification
+
+### Pipeline Architecture & Feature Engineering
+Implemented as an end-to-end `scikit-learn` `Pipeline`:
+1. **Feature Extraction:**
+   - **`first_name`**: Extracted from full name, normalized to lowercase, and vectorized using **`TfidfVectorizer`** (`analyzer='char_wb'`, `ngram_range=(2, 4)`) to capture sub-word gender patterns.
+   - **`company`**: Encoded using **`OneHotEncoder`** (`handle_unknown='ignore'`).
+   - **`age`**: Scaled using **`StandardScaler`**.
+2. **Classifier:**
+   - **`LogisticRegression`** (`max_iter=1000`, `random_state=42`).
+
+### Model Evaluation
+Evaluated on an 80/20 stratified hold-out test set (180 samples) with an **Overall Accuracy of `85.56%`**:
+
+| Class | Precision | Recall | F1-Score | Support |
+| :--- | :---: | :---: | :---: | :---: |
+| **Female (0)** | 0.87 | 0.83 | 0.85 | 90 |
+| **Male (1)** | 0.84 | 0.88 | 0.86 | 90 |
+| **Macro / Weighted Avg** | **0.86** | **0.86** | **0.86** | **180** |
+
+### Imputation Results & Key Artifacts
+After predicting labels for the 440 missing records (`gender == 'none'`), the dataset has **0 remaining missing values** (**Final Female Count:** 678, **Final Male Count:** 662).
+- `gender_classification.ipynb`: Complete notebook covering EDA, preprocessing, model evaluation, and imputation.
+- `users_cleaned.csv`: Output dataset with 100% of missing gender values resolved.
+- `gender_predictor.joblib`: Exported `Pipeline` artifact containing the fitted preprocessor and classifier.
+=======
 - Flask / FastAPI
 - MLflow
 - Docker
@@ -532,3 +542,4 @@ The planned deployment workflow includes:
 # Acknowledgements
 
 This project is developed collaboratively as part of the Voyage Analytics: Integrating MLOps in Travel project.
+main
