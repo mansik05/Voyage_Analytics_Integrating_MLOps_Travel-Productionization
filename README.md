@@ -7,7 +7,7 @@ Voyage Analytics is a collaborative machine learning project focused on developi
 The project consists of three independent modules:
 
 1. **Flight Price Prediction** – Predicting flight ticket prices using machine learning and deploying the model through a REST API.
-2. **Gender Classification** – [To be completed by the Gender Classification team member.]
+2. **Gender Classification** – Predicting user gender from travel and demographic attributes using machine learning and deploying the model through a REST API.
 3. **Hotel Recommendation System** – [To be completed by the Hotel Recommendation team member.]
 
 The project also focuses on model tracking, versioning, application deployment, containerization and scalability.
@@ -147,39 +147,41 @@ This section will be updated with:
 ## 2. Gender Classification
 
 ### Overview
-
-[Team member to complete: Briefly describe the objective and purpose of the Gender Classification module.]
+The Gender Classification module uses classification algorithms to predict user gender based on attributes such as company, age, and travel-related features, serving predictions through a containerized REST API.
 
 ### Technologies Used
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Joblib
+- Flask / FastAPI
+- MLflow
+- Docker
 
-[Team member to complete.]
+### Machine Learning Workflow
+1. Dataset inspection and validation.
+2. Data cleaning and handling missing values.
+3. Feature engineering and categorical encoding.
+4. Training and evaluation of classification models.
+5. Model comparison using Accuracy, Precision, Recall, and F1-Score.
+6. Saving the best model pipeline using Joblib (`gender_predictor.joblib`).
+7. Model tracking and deployment via REST API.
 
-### Dataset
+### Models Implemented
+- Logistic Regression
+- Random Forest Classifier
+- XGBoost Classifier
 
-[Team member to complete.]
+**Selected Model:** Logistic Regression *(or update with whichever model performed best in your notebook)*
 
-### Data Preprocessing
-
-[Team member to complete.]
-
-### Machine Learning Algorithms
-
-[Team member to complete.]
-
-### Model Training and Evaluation
-
-[Team member to complete.]
-
-### Results
-
-[Team member to complete.]
-
-### Application / Deployment
-
-[Team member to complete.]
-
+### Model Evaluation
+The models are evaluated using:
+- Accuracy
+- Precision
+- Recall
+- F1-Score
 ---
-
 ## 3. Hotel Recommendation System
 
 ### Overview
