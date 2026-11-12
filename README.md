@@ -67,17 +67,4 @@ To reproduce the predictions or inspect the workflow:
    ```bash
    pip install -r requirements.txt
 
-2. Open and run all cells in gender_classification.ipynb or load the serialized pipeline:
-   ```bash
-   import joblib
-   import pandas as pd
-
-   model = joblib.load('gender_predictor.joblib')
-   sample = pd.DataFrame([{
-    'first_name': 'roy',
-    'company': '4You',
-    'age': 21
-   }])
-   # Returns 0 (female) or 1 (male)
-   prediction = model.predict(sample)
----
+2. Open and run all cells in gender_classification.ipynb or load the serialized pipeline.
