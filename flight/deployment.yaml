@@ -1,0 +1,27 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: flight-price-deployment
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: flight-price-api
+
+  template:
+    metadata:
+      labels:
+        app: flight-price-api
+
+    spec:
+      containers:
+        - name: flight-price-api
+          image: flight-price-api:1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 5001
