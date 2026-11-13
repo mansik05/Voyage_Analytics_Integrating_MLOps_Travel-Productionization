@@ -1,0 +1,25 @@
+services:
+  flight-api:
+    build: ./flight_api
+    image: voyage-flight-api:1.0
+    restart: unless-stopped
+    ports:
+      - "5001:5001"          # optional: lets you test the API from Postman
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:5001/health').status==200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  streamlit-app:
+    build: ./streamlit_app
+    image: voyage-streamlit-app:1.0
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      FLIGHT_API_URL: http://flight-api:5001   # service name = hostname on the compose network
+    depends_on:
+      flight-api:
+        condition: service_healthy
