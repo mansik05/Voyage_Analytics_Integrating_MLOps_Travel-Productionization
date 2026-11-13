@@ -156,6 +156,12 @@ The Flask API is accessible at:
 
 The containerized Flight Price Prediction API was deployed using Kubernetes through Docker Desktop.
 
+**Prerequisites:**
+- Docker Desktop installed and running.
+- Kubernetes enabled in Docker Desktop.
+- kubectl installed and configured to use the docker-desktop context.
+- Flight Price Prediction Docker image built locally.
+
 **Kubernetes Implementation:**
 
 - Created a Kubernetes Deployment configuration.
@@ -202,7 +208,9 @@ kubectl get services
 
 **Access Prediction API Through Kubernetes**
 
-`http://localhost:30001/predict`
+**Method:** POST
+
+**URL:** `http://localhost:30001/predict`
 
 **Kubernetes Scaling**
 
@@ -219,14 +227,6 @@ kubectl get deployments
 ```
 
 **Final Deployment Status:** Successfully containerized using Docker and deployed using Kubernetes, with four running replicas and a working prediction API.
-
-This section will be updated with:
-
-- Docker image creation.
-- Container execution and testing.
-- Kubernetes deployment configuration.
-- Kubernetes service configuration.
-- Application scaling and replica testing.
 
 ---
 
@@ -544,7 +544,9 @@ Voyage_Analytics_Integrating_MLOps Travel Productionization/
 │   ├── validate_flights.py
 │   ├── check_data_leakage.py
 │   ├── investigate_travel_pairs.py
-│   └── Dockerfile
+│   ├── Dockerfile
+│   ├── deployment.yaml
+│   └── service.yaml
 │
 ├── models/
 │   └── flight_price_model.pkl
@@ -606,9 +608,9 @@ python flight/app.py
 
 # MLOps and Deployment
 
-The project incorporates MLOps practices to manage machine learning workflows and deployment.
+The project incorporates MLOps practices to manage machine learning workflows, experiment tracking, model versioning, containerization, and deployment.
 
-The planned deployment workflow includes:
+The implemented workflow includes:
 
 1. Model development and training.
 2. Experiment tracking using MLflow.
@@ -616,7 +618,8 @@ The planned deployment workflow includes:
 4. REST API development using Flask.
 5. Containerization using Docker.
 6. Application deployment using Kubernetes.
-7. Scaling application replicas using Kubernetes.
+7. Kubernetes Service configuration for API access.
+8. Replica scaling to demonstrate application scalability.
 
 ---
 
@@ -633,10 +636,9 @@ The planned deployment workflow includes:
 
 # Future Work
 
-- Complete Docker containerization of the Flight Price Prediction API.
-- Deploy the containerized API using Kubernetes.
-- Configure Kubernetes services and demonstrate application scaling.
 - Integrate all three project modules.
+- Complete project-wide integration testing.
+- Improve deployment monitoring and resource management.
 - Complete project documentation and final demonstration.
 
 ---
