@@ -116,7 +116,109 @@ The Flask REST API has been tested using Postman.
 
 ### Docker and Kubernetes Deployment
 
-**Status:** In progress.
+The Flight Price Prediction model was containerized using Docker to ensure portability and consistent execution across environments.
+
+**Docker Implementation:**
+
+- Created a Dockerfile to package the Flask REST API and trained machine learning model.
+- Included the trained Random Forest model and preprocessing artifact in the Docker image.
+- Configured the Flask application to listen on `0.0.0.0` for external container access.
+- Built the Docker image and executed the application inside a Docker container.
+- Tested the prediction API successfully using Postman.
+
+**Docker Image:** `flight-price-api:1.0`
+
+**Build Docker Image**
+
+Run from the project root:
+
+```bash
+docker build -f flight/Dockerfile -t flight-price-api:1.0 .
+```
+
+**Run Docker Container**
+
+```bash
+docker run -d --name flight-price-api -p 5001:5001 flight-price-api:1.0
+```
+
+**Verify Running Container**
+
+```bash
+docker ps
+```
+
+The Flask API is accessible at:
+
+`http://localhost:5001`
+
+### Kubernetes Deployment
+
+The containerized Flight Price Prediction API was deployed using Kubernetes through Docker Desktop.
+
+**Kubernetes Implementation:**
+
+- Created a Kubernetes Deployment configuration.
+- Deployed the existing Docker image `flight-price-api:1.0`.
+- Configured two initial replicas of the Flask API.
+- Created a Kubernetes NodePort Service to expose the application.
+- Tested the prediction endpoint through the Kubernetes Service.
+- Successfully scaled the deployment from two to four replicas.
+
+**Kubernetes Configuration Files:**
+
+- `flight/deployment.yaml` – Defines the application deployment and replica configuration.
+- `flight/service.yaml` – Exposes the application through a NodePort Service.
+
+**Deploy Application**
+
+```bash
+kubectl apply -f flight/deployment.yaml
+```
+
+**Create Kubernetes Service**
+
+```bash
+kubectl apply -f flight/service.yaml
+```
+
+**Verify Pods**
+
+```bash
+kubectl get pods
+```
+
+**Verify Deployment**
+
+```bash
+kubectl get deployments
+```
+
+**Verify Service**
+
+```bash
+kubectl get services
+```
+
+**Access Prediction API Through Kubernetes**
+
+`http://localhost:30001/predict`
+
+**Kubernetes Scaling**
+
+The deployment was initially configured with two replicas and successfully scaled to four replicas.
+
+```bash
+kubectl scale deployment flight-price-deployment --replicas=4
+```
+
+Verify the updated replica count:
+
+```bash
+kubectl get deployments
+```
+
+**Final Deployment Status:** Successfully containerized using Docker and deployed using Kubernetes, with four running replicas and a working prediction API.
 
 This section will be updated with:
 
