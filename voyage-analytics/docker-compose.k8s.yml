@@ -1,0 +1,12 @@
+# Runs ONLY the Streamlit app in Docker; the flight API is served by Kubernetes.
+# Use after:  kubectl apply -f k8s/
+# Run with:   docker compose -f docker-compose.k8s.yml up --build
+services:
+  streamlit-app:
+    build: ./streamlit_app
+    image: voyage-streamlit-app:1.0
+    ports:
+      - "8501:8501"
+    environment:
+      # host.docker.internal = your machine; 30500 = the Kubernetes NodePort of flight-api
+      FLIGHT_API_URL: http://host.docker.internal:30500
